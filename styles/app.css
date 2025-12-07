@@ -1,0 +1,168 @@
+/*navbar-section*/
+header {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+header .header-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.add-concat {
+  border: none;
+  padding: 0.7rem 1.5rem;
+  color: white;
+  background-image: var(--left-right-main-gradient);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.add-concat:hover {
+  transform: translateY(-4px);
+  box-shadow: 2px 2px 6px #8e51ff;
+}
+
+.ul-icon {
+  width: 40px;
+  height: 40px;
+  transition: background-color 0.3s;
+}
+
+.ul-icon:hover {
+  background-color: #f6f3f4;
+}
+/*navbar-section*/
+
+/*contacts-info*/
+.contacts-info-icon {
+  width: 50px;
+  height: 50px;
+}
+/*contacts-info*/
+
+/*contacts-content*/
+input[type="search"].form-control::placeholder {
+  color: rgba(128, 128, 128, 0.521);
+}
+input[type="search"].form-control:focus {
+  box-shadow: 0 0 0 0.1rem #7c26fdad;
+}
+input[type="search"].form-control::before {
+  content: "testing";
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.search-input:after {
+  content: "";
+  background-image: url(../imgs/magnifying-glass-solid-full.svg);
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 1.1rem;
+  left: 1rem;
+  font-family: "Font Awesome 7 Free";
+  color: rgba(128, 128, 128, 0.521);
+}
+
+.contact-image {
+  width: 55px;
+  height: 55px;
+}
+
+.contact-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.contact-calls a,
+.contact-calls button {
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.contact-calls a:hover {
+  color: #08d5a8;
+  background-color: #b7efd3;
+}
+
+.contact-calls button:hover {
+  color: #7119ec;
+  background-color: #c8bfef;
+}
+
+.contact-nav li button i {
+  transition: color 0.3s;
+}
+
+.contact-nav li:nth-child(1):hover button i {
+  color: var(--orange-color);
+}
+.contact-nav li:nth-child(2):hover button i {
+  color: var(--red-color);
+}
+.contact-nav li:nth-child(3):hover button i {
+  color: var(--purple-color);
+}
+.contact-nav li:nth-child(4):hover button i {
+  color: var(--red-color);
+}
+
+.sticky {
+  position: sticky;
+  top: 110px;
+}
+/*contacts-content*/
+
+/*form-overlay*/
+.form-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+}
+.form-overlay .form-child {
+  height: 700px;
+  width: 40%;
+  overflow-y: auto;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+button#cancel,
+button#save,
+button#update {
+  border: none;
+  padding: 0.5rem 2rem;
+  font-weight: bold;
+  border-radius: 0.5rem;
+}
+button#cancel {
+  transition: background-color 0.3s;
+}
+button#cancel:hover {
+  background-color: #838c9d;
+}
+
+button#save, button#update {
+  margin-left: 0.3rem;
+  background-image: var(--left-right-main-gradient);
+  color: white;
+  transition: box-shadow 0.3s;
+}
+button#save:hover{
+  box-shadow: 1px 1px 4px var(--purple-color);
+}
+
+#close{
+  transition: color 0.3s;
+}
+
+#close:hover{
+  color: var(--red-color);
+}
+/*form-overlay*/

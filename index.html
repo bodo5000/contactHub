@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="styles/all.min.css" />
+    <!-- icon -->
+    <link
+      rel="shortcut icon"
+      href="./imgs/favicon (1).png"
+      type="image/x-icon"
+    />
+    <!-- styles -->
+    <link rel="stylesheet" href="./styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="./styles/utils.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <!-- googl-fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- navbar-section start -->
+    <header class="navbar-expand-lg shadow-sm p-2 fixed-top">
+      <nav class="navbar">
+        <div class="container">
+          <div class="d-flex align-items-center column-gap-3 mb-3 mb-lg-0">
+            <div
+              class="header-icon d-flex align-items-center justify-content-center bg-bottom-purple-gradient rounded-3"
+            >
+              <i class="fa fa-address-book text-white"></i>
+            </div>
+            <div>
+              <h1 class="mb-0 fw-bold fs-4">
+                Contact<span class="text-purple">Hub</span>
+              </h1>
+              <p class="f-xs text-gray mb-0">Smart Contact Manager</p>
+            </div>
+          </div>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul
+              class="navbar-nav ms-lg-auto align-items-lg-center row-gap-3 row-gap-lg-0 column-gap-3"
+            >
+              <li class="nav-item">
+                <button class="add-concat fw-bold rounded-4 f-xs" id="add-btn">
+                  <i class="fa fa-plus"></i>
+                  <span>Add Contact</span>
+                </button>
+              </li>
+              <li class="nav-item">
+                <div
+                  class="ul-icon d-flex align-items-center justify-content-center cursor-pointer rounded-2"
+                >
+                  <i class="fa fa-bell text-gray"></i>
+                </div>
+              </li>
+              <li class="nav-item">
+                <div
+                  class="ul-icon d-flex align-items-center justify-content-center cursor-pointer rounded-2"
+                >
+                  <i class="fa fa-gear text-gray"></i>
+                </div>
+              </li>
+              <li class="nav-item">
+                <div
+                  class="ul-icon d-flex align-items-center justify-content-center cursor-pointer rounded-2"
+                >
+                  <img
+                    src="./imgs/avatar-4.jpg"
+                    width="100%"
+                    height="100%"
+                    class="object-fit-cover rounded-3"
+                    alt="avatar-4"
+                  />
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- navbar-section end -->
+    <!-- main-content start -->
+    <main class="section-p min-vh-100">
+      <div class="container">
+        <!-- contacts-info start -->
+        <div class="row mb-4 gy-3 gy-md-0" id="analysis"></div>
+        <!-- contacts-info end -->
+
+        <!-- contacts-content start -->
+        <div class="row gy-3">
+          <div class="col-xxl-9">
+            <div>
+              <h2 class="mb-0 fw-bold">All Contacts</h2>
+              <p class="text-gray f-xs" id="contact-header-text"></p>
+              <div class="search-input position-relative mb-4">
+                <input
+                  id="search"
+                  type="search"
+                  class="form-control py-3 px-5 rounded-4"
+                  placeholder="Search by name, phone, or email..."
+                  aria-label="Search"
+                />
+              </div>
+              <div class="row gy-3" id="contact-fullInfo-component"></div>
+            </div>
+          </div>
+          <div class="col-xxl-3">
+            <div class="sticky">
+              <div class="bg-white shadow-sm rounded-3 mb-4">
+                <div
+                  class="d-flex align-items-center column-gap-3 bg-creamy p-3 mb-3 rounded-top-3"
+                >
+                  <div
+                    class="bg-bottom-orange-gradient ul-icon rounded-3 d-flex align-items-center justify-content-center"
+                  >
+                    <i class="fa fa-star text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="fs-6 fw-bold mb-0">Favorites</h4>
+                    <p class="mb-0 f-xs text-gray">
+                      Quick access to starred contacts
+                    </p>
+                  </div>
+                </div>
+                <div id="contact-favorites"></div>
+              </div>
+              <div class="bg-white shadow-sm rounded-3">
+                <div
+                  class="d-flex align-items-center column-gap-3 bg-light-red p-3 mb-3 rounded-top-3"
+                >
+                  <div
+                    class="bg-red ul-icon rounded-3 d-flex align-items-center justify-content-center"
+                  >
+                    <i class="fa fa-heart-pulse text-white"></i>
+                  </div>
+                  <div>
+                    <h4 class="fs-6 fw-bold mb-0">Emergency</h4>
+                    <p class="mb-0 f-xs text-gray">
+                      Quick access to starred contacts
+                    </p>
+                  </div>
+                </div>
+
+                <div id="contact-emergency"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- contacts-content end -->
+      </div>
+    </main>
+    <!-- main-content end -->
+
+    <!-- form overlay -->
+    <div class="form-overlay d-none" id="form-overlay">
+      <div class="bg-white form-child rounded-4">
+        <div
+          class="form-header d-flex justify-content-between p-3 border-bottom border-1 border-secondary"
+        >
+          <h2 class="fs-5 fw-bold">Add New Contact</h2>
+          <i
+            class="fa fa-close text-gray cursor-pointer"
+            id="close"
+            role="button"
+          ></i>
+        </div>
+        <form class="row g-3 w-100 mt-2 py-2 px-3">
+          <div class="col-12 d-flex flex-column align-items-center">
+            <div
+              style="width: 70px; height: 70px"
+              class="d-flex align-items-center justify-content-center rounded-circle bg-blue mb-3"
+            >
+              <i class="fa fa-user fa-lg text-white"></i>
+            </div>
+            <input type="file" class="form-control w-50" />
+          </div>
+          <div class="col-12">
+            <label for="fullName" class="form-label">fullname</label>
+            <input
+              oninput="validateInputs(this)"
+              type="text"
+              class="form-control"
+              id="fullName"
+              placeholder="Enter full name"
+            />
+            <div class="text-danger f-xs mt-2 d-none">
+              contact name characters must be from 2 characters and max 50
+              characters
+            </div>
+          </div>
+          <div class="col-12">
+            <label for="phoneNumber" class="form-label">phone Number</label>
+            <input
+              oninput="validateInputs(this)"
+              type="tel"
+              class="form-control"
+              id="phoneNumber"
+              placeholder="Enter phone number"
+            />
+
+            <div class="text-danger f-xs mt-2 d-none">
+              please enter valid egyptian phone number
+            </div>
+          </div>
+          <div class="col-12">
+            <label for="email" class="form-label">email</label>
+            <input
+              oninput="validateInputs(this)"
+              type="email"
+              class="form-control"
+              id="email"
+              placeholder="Enter email"
+            />
+            <div class="text-danger f-xs mt-2 d-none">
+              please enter valid email (should contain @yahoo | gmail) and (.com
+              or .net)
+            </div>
+          </div>
+          <div class="col-12">
+            <label for="address" class="form-label">address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="address"
+              placeholder="Enter address"
+            />
+          </div>
+          <div class="col-12">
+            <label for="group">group</label>
+            <select
+              class="form-select"
+              aria-label="Default select example"
+              id="group"
+            >
+              <option selected>select group</option>
+              <option value="family">family</option>
+              <option value="friends">friends</option>
+              <option value="work">work</option>
+              <option value="school">school</option>
+              <option value="others">others</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label for="notes">notes</label>
+            <textarea id="notes" class="form-control"></textarea>
+          </div>
+          <div class="col-12 d-flex column-gap-3">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value="Favorites"
+                id="favorites"
+              />
+              <label class="form-check-label f-xs" for="Favorites">
+                <i class="fa fa-star text-orange"></i>
+                Favorites
+              </label>
+            </div>
+
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value="Emergency"
+                id="emergency"
+              />
+              <label class="form-check-label f-xs" for="Emergency">
+                <i class="fa fa-heart-pulse text-red"></i>
+                Emergency
+              </label>
+            </div>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button id="cancel" class="text-gray">cancel</button>
+            <button id="save">save contact</button>
+            <button id="update" class="d-none">update contact</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- form overlay -->
+
+    <!-- bootstrap script -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <!-- sweet alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- app script -->
+    <script src="./js/app.js"></script>
+  </body>
+</html>
+
+<!-- xxl xl lg md sm default -->

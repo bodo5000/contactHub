@@ -1,0 +1,117 @@
+/*General*/
+:root {
+  --top-bottom-main-gradient: linear-gradient(
+    to bottom right,
+    #7b26fd,
+    #5638f8
+  );
+  --tob-bottom-second-gradient: linear-gradient(
+    to bottom right,
+    #fd9100,
+    #f75700
+  );
+  --left-right-main-gradient: linear-gradient(to left, #5638f8, #7b26fd);
+  --blue-color: #2577ff;
+  --blue-light-color: #dbeafe;
+  --orange-color: #ff9500;
+  --red-color: #f91548;
+  --light-red-color: #fff1f2;
+  --green-color: #00a983;
+  --light-green-color: #d0fae5;
+  --purple-color: #7f22fe;
+  --light-purple-color: #ede9fe;
+  --gray-color: #6a7282;
+  --deep-white-color: #fafbfc;
+}
+.main-font {
+  font-family: "Inter", sans-serif;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.f-xs {
+  font-size: 0.8rem;
+}
+
+.f-sm {
+  font-size: 0.9rem;
+}
+
+.f-lg {
+  font-size: 1rem;
+}
+.section-p {
+  padding: 8rem 0;
+}
+
+main {
+  background-color: #f3f7fd;
+}
+/*General*/
+
+/*background*/
+.bg-bottom-purple-gradient {
+  background-image: var(--top-bottom-main-gradient);
+}
+
+.bg-bottom-orange-gradient {
+  background-image: var(--tob-bottom-second-gradient);
+}
+.bg-red {
+  background-color: var(--red-color);
+}
+.bg-light-red{
+  background-color: var(--light-red-color);
+}
+.bg-blue {
+  background-color: var(--blue-color);
+}
+
+.bg-green {
+  background-color: var(--green-color);
+}
+.bg-light-blue {
+  background-color: var(--blue-light-color);
+}
+.bg-light-purple {
+  background-color: var(--light-purple-color);
+}
+.bg-light-green {
+  background-color: var(--light-green-color);
+}
+
+.bg-deep-white{
+  background-color: var(--deep-white-color);
+}
+
+.bg-creamy{
+  background-color: #FFF7ED;
+}
+
+.bg-light{
+  background-color: #f9fafb;
+}
+/*background*/
+
+/*colors*/
+.text-purple {
+  color: var(--purple-color);
+}
+
+.text-gray {
+  color: var(--gray-color);
+}
+
+.text-blue {
+  color: var(--blue-color);
+}
+.text-green {
+  color: var(--green-color);
+}
+.text-red{
+  color: var(--red-color)
+}
+.text-orange{
+  color: var(--orange-color);
+}
+/*colors*/
