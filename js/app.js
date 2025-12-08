@@ -271,13 +271,12 @@ function displayFavoritesSection() {
     if (contactsList[i].isFavorites) {
       content += contactFavoritesMinComponent(contactsList[i]);
     }
-
-    if (content == "") {
-      contactFavorites.innerHTML =
-        "<h5 class='text-gray f-lg py-3 text-center'>there is no favorites yet</h5>";
-    } else {
-      contactFavorites.innerHTML = content;
-    }
+  }
+  if (content == "") {
+    contactFavorites.innerHTML =
+      "<h5 class='text-gray f-lg py-3 text-center'>there is no favorites yet</h5>";
+  } else {
+    contactFavorites.innerHTML = content;
   }
 }
 

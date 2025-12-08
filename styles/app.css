@@ -148,21 +148,22 @@ button#cancel:hover {
   background-color: #838c9d;
 }
 
-button#save, button#update {
+button#save,
+button#update {
   margin-left: 0.3rem;
   background-image: var(--left-right-main-gradient);
   color: white;
   transition: box-shadow 0.3s;
 }
-button#save:hover{
+button#save:hover {
   box-shadow: 1px 1px 4px var(--purple-color);
 }
 
-#close{
+#close {
   transition: color 0.3s;
 }
 
-#close:hover{
+#close:hover {
   color: var(--red-color);
 }
 /*form-overlay*/
